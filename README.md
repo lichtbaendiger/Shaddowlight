@@ -6,7 +6,7 @@ Web-App, die Leuchtkästen für den 3D-Druck erzeugt: Der Rand des Kastens ist a
 
 Settings → Pages → Source „Deploy from a branch“ → Branch `main`, Ordner `/ (root)`. Ein Build-Schritt ist nicht nötig.
 
-Die Linkvorschau (Facebook, WhatsApp) steht als `og:`-Angaben in `index.html`, das Bild liegt in `img/vorschau.jpg`. Zieht die Seite auf eine andere Adresse um, müssen die vollständigen URLs dort angepasst werden.
+Die Linkvorschau (Facebook, WhatsApp) steht als `og:`-Angaben in `index.html`, das Bild liegt in `img/vorschau-lotus.jpg`. Zieht die Seite auf eine andere Adresse um, müssen die vollständigen URLs dort angepasst werden.
 
 Lokal starten: `npm start` (braucht Python 3), dann <http://localhost:8000> öffnen. Direktes Öffnen der `index.html` per Doppelklick funktioniert nicht, weil Browser dabei JavaScript-Module sperren.
 

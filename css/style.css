@@ -102,7 +102,7 @@ input[type=color] { width: 100%; height: 34px; padding: 3px; border: 1px solid v
 .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--lamp); flex: none; }
 .note { color: var(--muted); font-size: 14px; }
 
-.shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+.shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
 .shapes button { border: 1px solid var(--line); background: var(--room-deep); border-radius: 6px; padding: 7px; height: 58px; display: grid; place-items: center; }
 .shapes button:hover { border-color: var(--muted); }
 .shapes button[aria-pressed=true] { border: 2px solid var(--lamp); padding: 6px; }

@@ -17,12 +17,14 @@ const h = (tag, props = {}, ...kids) => {
 };
 
 const DEFAULTS = {
-  boxW: 130, wall: 2.4, floor: 3, minRim: 1, gap: 0,
-  shW: 440, shX: 0, shY: -32, mode: 'profil',
-  lx: 0, ly: 28, lh: 60, ld: 5, temp: 2700,
+  boxW: 140, wall: 2.4, floor: 3, minRim: 1, gap: 0,
+  shW: 281, shX: 0, shY: 72.5, mode: 'profil',
+  lx: 0, ly: -8, lh: 60, ld: 5, temp: 2700,
   post: true, postD: 14, postGap: 3, cable: true, bore: 6, channelW: 5, channelD: 2,
   ambient: 20, bright: 100, boxColor: '#4a3328', wallColor: '#efe3d2', showRays: false, showTarget: false,
 };
+// Von Hand abgestimmte Lage für Kreuz mit segnender Figur
+const CROSS_FIGURE = { boxW: 130, shW: 440, shX: 0, shY: -32, lx: 0, ly: 28 };
 const LOOK = new Set(['temp', 'ambient', 'bright', 'boxColor', 'wallColor', 'showRays', 'showTarget']);
 
 const p = { ...DEFAULTS };
@@ -231,7 +233,7 @@ async function usePreset(kind, id, fit = true) {
   if (!fit) return;
   if (kind === 'box') { p.boxW = preset.width; placeLight(); }
   if (kind === 'shadow' && id === 'figur' && shape.box?.preset === 'kreuz') {
-    for (const k of ['boxW', 'shW', 'shX', 'shY', 'lx', 'ly']) p[k] = DEFAULTS[k];
+    Object.assign(p, CROSS_FIGURE);
     plan.auto = true;
   } else fitShadow();
   syncFields(); schedule();
@@ -378,7 +380,7 @@ function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     const pack = (s) => ({ preset: s.preset, name: s.name, loops: s.loops, aspect: s.aspect });
-    try { localStorage.setItem(STORE, JSON.stringify({ p, box: pack(shape.box), shadow: pack(shape.shadow) })); } catch { /* Speicher gesperrt oder voll */ }
+    try { localStorage.setItem(STORE, JSON.stringify({ touched: true, p, box: pack(shape.box), shadow: pack(shape.shadow) })); } catch { /* Speicher gesperrt oder voll */ }
   }, 400);
 }
 
@@ -387,6 +389,8 @@ function restore() {
     const d = JSON.parse(localStorage.getItem(STORE));
     const ok = (s) => s && Array.isArray(s.loops) && s.loops[0]?.length >= 3 && s.aspect > 0;
     if (!d || !ok(d.box) || !ok(d.shadow)) return false;
+    // Unveränderte frühere Startansicht (Kreuz und Figur) durch die aktuelle ersetzen
+    if (!d.touched && d.box.preset === 'kreuz' && d.shadow.preset === 'figur' && Object.keys(CROSS_FIGURE).every((k) => d.p?.[k] === CROSS_FIGURE[k])) return false;
     for (const k in DEFAULTS) if (typeof d.p?.[k] === typeof DEFAULTS[k]) p[k] = d.p[k];
     shape.box = d.box; shape.shadow = d.shadow;
     return true;
@@ -442,7 +446,7 @@ async function start() {
     await defaults(); syncFields(); schedule();
   });
 
-  const defaults = async () => { await usePreset('box', 'kreuz', false); await usePreset('shadow', 'figur', false); };
+  const defaults = async () => { await usePreset('box', 'lotus', false); await usePreset('shadow', 'buddha', false); };
   await initGeometry(createManifold);
   if (!restore()) await defaults();
   let no3d = false;

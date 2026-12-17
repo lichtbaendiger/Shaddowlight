@@ -70,6 +70,8 @@ const EN = {
   'Sollkontur zeigen': 'Show target outline',
 
   // Formen und Import
+  'Lotusblüte': 'Lotus flower',
+  'Meditierender Buddha': 'Meditating Buddha',
   'Kreuz': 'Cross',
   'Kreis': 'Circle',
   'Quadrat': 'Square',
