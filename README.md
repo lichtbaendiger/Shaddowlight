@@ -6,6 +6,8 @@ Web-App, die Leuchtkästen für den 3D-Druck erzeugt: Der Rand des Kastens ist a
 
 Settings → Pages → Source „Deploy from a branch“ → Branch `main`, Ordner `/ (root)`. Ein Build-Schritt ist nicht nötig.
 
+Die Linkvorschau (Facebook, WhatsApp) steht als `og:`-Angaben in `index.html`, das Bild liegt in `img/vorschau.jpg`. Zieht die Seite auf eine andere Adresse um, müssen die vollständigen URLs dort angepasst werden.
+
 Lokal starten: `npm start` (braucht Python 3), dann <http://localhost:8000> öffnen. Direktes Öffnen der `index.html` per Doppelklick funktioniert nicht, weil Browser dabei JavaScript-Module sperren.
 
 ## Bedienung
@@ -14,6 +16,10 @@ Lokal starten: `npm start` (braucht Python 3), dann <http://localhost:8000> öff
 2. **Schatten an der Wand**: ebenso. „Schatten passend einsetzen“ sucht die kleinste Größe und Lage, bei der der Schatten den Kasten überall weit genug überragt.
 3. **Lichtquelle**: Position, Höhe über der Wand und Durchmesser einstellen. In der Ansicht „Anordnung“ verschiebt Ziehen auf der Lichtquelle das Licht und Ziehen an jeder anderen Stelle den Schatten. Gezoomt wird mit zwei Fingern, dem Mausrad oder den Tasten; je weiter hineingezoomt, desto feiner die Schritte (bis 0,1 mm). „Alles“ zeigt wieder die ganze Anordnung.
 4. **STL herunterladen**: Einheit mm, die Rückseite liegt auf dem Druckbett.
+
+### Sprache
+
+Deutschsprachige Browser zeigen Deutsch, alle anderen Englisch. Umschalten geht oben im Bedienfeld, die Wahl wird gemerkt. Die Texte stehen in `js/i18n.js`; `npm test` meldet fehlende Übersetzungen.
 
 ### Randart
 

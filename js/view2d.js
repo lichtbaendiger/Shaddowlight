@@ -13,7 +13,7 @@ const MIN_SPAN = 15, MAX_SPAN = 8000; // sichtbarer Ausschnitt in mm
  */
 export class Plan {
   constructor(host, onMove) {
-    this.svg = el('svg', { role: 'img', 'aria-label': 'Maßstäbliche Ansicht von Leuchtkasten, Schatten und Lichtquelle' });
+    this.svg = el('svg', { role: 'img' });
     host.append(this.svg);
     this.onMove = onMove;
     const L = this.l = {};

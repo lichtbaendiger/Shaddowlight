@@ -6,6 +6,8 @@
 // Daraus folgt die Randhöhe an einem Punkt im Abstand d vom Licht:
 //     t = h * (1 - d / D)      D = Abstand der Schattenkante in derselben Richtung
 
+import { t } from './i18n.js';
+
 let M = null;
 
 export async function initGeometry(factory, wasmUrl) {
@@ -149,13 +151,13 @@ export function buildModel(boxLoop, shadowLoops, p) {
   const { lx, ly, lh, gap } = p;
   const base = gap + p.floor + p.minRim;
   if (lh <= base + 2) {
-    throw new Error(`Die Lichtquelle muss höher als ${Math.ceil(base + 2)} mm über der Wand sitzen (Boden und Mindestrand liegen darunter).`);
+    throw new Error(t('Die Lichtquelle muss höher als {n} mm über der Wand sitzen (Boden und Mindestrand liegen darunter).', { n: Math.ceil(base + 2) }));
   }
   try {
     const outer = keep(keep(new CS([boxLoop], 'Positive')).simplify(0.01));
     const inner = keep(keep(outer.offset(-p.wall, 'Miter', 3)).simplify(0.01));
     const ring = inner.isEmpty() ? outer : keep(outer.subtract(inner));
-    if (inner.isEmpty()) warnings.push('Die Wandstärke füllt den ganzen Kasten. Verringere sie oder vergrößere den Kasten.');
+    if (inner.isEmpty()) warnings.push(t('Die Wandstärke füllt den ganzen Kasten. Verringere sie oder vergrößere den Kasten.'));
 
     const rel = shadowLoops.map((l) => l.map(([x, y]) => [x - lx, y - ly]));
     const target = keep(new CS(rel, 'NonZero'));
@@ -175,7 +177,8 @@ export function buildModel(boxLoop, shadowLoops, p) {
       parts.sort((a, b) => b.volume() - a.volume());
       const loose = parts.slice(1).filter((q) => q.volume() > 0.5).length;
       body = parts[0];
-      if (loose) warnings.push(`${loose} ${loose === 1 ? 'Teil des Schattens hat' : 'Teile des Schattens haben'} keine Verbindung zum Rand und ${loose === 1 ? 'wurde' : 'wurden'} weggelassen.`);
+      if (loose === 1) warnings.push(t('1 Teil des Schattens hat keine Verbindung zum Rand und wurde weggelassen.'));
+      else if (loose) warnings.push(t('{n} Teile des Schattens haben keine Verbindung zum Rand und wurden weggelassen.', { n: loose }));
     }
     const shade = body;
 
@@ -187,14 +190,14 @@ export function buildModel(boxLoop, shadowLoops, p) {
       body = keep(body.add(keep(keep(MF.cylinder(postHeight, p.postD / 2, p.postD / 2, 64)).translate([lx, ly, gap]))));
     }
     if (p.cable) {
-      if (postOn && p.bore > p.postD - 1.6) warnings.push('Die Kabelbohrung ist fast so breit wie der LED-Halter. Lass mindestens 0,8 mm Wand stehen.');
+      if (postOn && p.bore > p.postD - 1.6) warnings.push(t('Die Kabelbohrung ist fast so breit wie der LED-Halter. Lass mindestens 0,8 mm Wand stehen.'));
       body = keep(body.subtract(keep(keep(MF.cylinder(lh * 2, p.bore / 2, p.bore / 2, 48)).translate([lx, ly, gap - lh / 2]))));
       const depth = Math.min(p.channelD, p.floor - 0.6);
       if (depth > 0.2) {
         const minY = Math.min(...boxLoop.map((q) => q[1]));
         const L = ly - minY + 5;
         body = keep(body.subtract(keep(keep(MF.cube([p.channelW, L, depth + 1])).translate([lx - p.channelW / 2, ly - L, gap - 1]))));
-      } else warnings.push('Der Boden ist zu dünn für einen Kabelkanal.');
+      } else warnings.push(t('Der Boden ist zu dünn für einen Kabelkanal.'));
     }
 
     // Gegenprobe: fertigen Körper vom Licht aus auf die Wand projizieren
@@ -208,9 +211,10 @@ export function buildModel(boxLoop, shadowLoops, p) {
 
     const bb = body.boundingBox();
     const innerLoops = inner.toPolygons().map((l) => l.map((q) => [q[0], q[1]]));
-    if (!insideLoops([boxLoop], lx, ly)) warnings.push('Die Lichtquelle sitzt außerhalb des Leuchtkastens. Schiebe sie hinein.');
-    else if (!insideLoops(innerLoops, lx, ly) || !discInside(innerLoops, lx, ly, p.ld / 2)) warnings.push('Die Lichtquelle passt nicht zwischen die Wände. Verkleinere oder verschiebe sie.');
-    if (!insideLoops(shadowLoops, lx, ly)) warnings.push('Die Lichtquelle liegt außerhalb der Schattenform. Verschiebe Licht oder Schatten.');
+    const lightInside = insideLoops([boxLoop], lx, ly) && insideLoops(shadowLoops, lx, ly);
+    if (!insideLoops([boxLoop], lx, ly)) warnings.push(t('Die Lichtquelle sitzt außerhalb des Leuchtkastens. Schiebe sie hinein.'));
+    else if (!insideLoops(innerLoops, lx, ly) || !discInside(innerLoops, lx, ly, p.ld / 2)) warnings.push(t('Die Lichtquelle passt nicht zwischen die Wände. Verkleinere oder verschiebe sie.'));
+    if (!insideLoops(shadowLoops, lx, ly)) warnings.push(t('Die Lichtquelle liegt außerhalb der Schattenform. Verschiebe Licht oder Schatten.'));
 
     return {
       print: meshOf(body),
@@ -221,6 +225,7 @@ export function buildModel(boxLoop, shadowLoops, p) {
       match,
       cast: cast.toPolygons().map((l) => l.map((q) => [q[0], q[1]])),
       innerLoops,
+      lightInside,
       warnings,
     };
   } finally {

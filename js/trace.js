@@ -2,6 +2,8 @@
 // SVG wird hochaufgelöst gerastert, damit Striche, Gruppen, Transformationen und CSS
 // ohne eigenen SVG-Interpreter korrekt berücksichtigt werden.
 
+import { t } from './i18n.js';
+
 const MAX_SIDE = 1200;
 const PAD = 6;
 
@@ -26,7 +28,7 @@ export async function loadSource(input) {
     try {
       await img.decode();
     } catch {
-      throw new Error('Die Datei lässt sich nicht als Bild lesen. Möglich sind SVG, PNG und JPG.');
+      throw new Error(t('Die Datei lässt sich nicht als Bild lesen. Möglich sind SVG, PNG und JPG.'));
     }
     const iw = img.naturalWidth || 1000;
     const ih = img.naturalHeight || 1000;
@@ -49,7 +51,7 @@ function fixSvg(text) {
   const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
   const root = doc.documentElement;
   if (root.nodeName.toLowerCase() !== 'svg' || doc.querySelector('parsererror')) {
-    throw new Error('Die SVG-Datei ist beschädigt oder enthält keine Grafik.');
+    throw new Error(t('Die SVG-Datei ist beschädigt oder enthält keine Grafik.'));
   }
   const absolute = (v) => /^\s*[\d.]+\s*(px|mm|cm|in|pt|pc)?\s*$/.test(v || '');
   if (!absolute(root.getAttribute('width')) || !absolute(root.getAttribute('height'))) {
@@ -133,14 +135,14 @@ export function traceOutline(src, opts) {
   if (smooth > 0 && src.mode !== 'alpha') f = blur(f, W, H, Math.min(3, Math.ceil(smooth / 2)));
 
   const keep = outerMask(f, W, H, iso, largest);
-  if (!keep) throw new Error('Keine Form gefunden. Ändere den Schwellwert oder kehre die Auswahl um.');
+  if (!keep) throw new Error(t('Keine Form gefunden. Ändere den Schwellwert oder kehre die Auswahl um.'));
   for (let i = 0; i < f.length; i++) {
     if (keep[i] === 1) f[i] = Math.max(f[i], iso + 0.5);       // Form inkl. gefüllter Löcher
     else if (keep[i] === 0) f[i] = Math.min(f[i], iso - 0.5);  // Hintergrund / verworfene Teile
   }
 
   let px = marchingSquares(f, W, H, iso).filter((l) => area(l) > 12);
-  if (!px.length) throw new Error('Keine Form gefunden. Ändere den Schwellwert oder kehre die Auswahl um.');
+  if (!px.length) throw new Error(t('Keine Form gefunden. Ändere den Schwellwert oder kehre die Auswahl um.'));
   px.sort((a, b) => area(b) - area(a));
   px = largest ? px.slice(0, 1) : px.slice(0, 40);
   const tol = Math.max(0.35, Math.max(W, H) * 0.0004);

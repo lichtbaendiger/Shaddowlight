@@ -1,3 +1,5 @@
+import { t, fmt } from './i18n.js';
+
 // Abgewickelter Rand: waagerecht der Weg entlang der Außenkante, senkrecht die Höhe.
 export class ProfileView {
   constructor(canvas, readout, onHover) {
@@ -55,9 +57,7 @@ export class ProfileView {
       ctx.strokeStyle = col('--mark'); ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(X(q.s), 4); ctx.lineTo(X(q.s), H - 6); ctx.stroke();
       ctx.fillStyle = col('--mark'); ctx.beginPath(); ctx.arc(X(q.s), Y(q.top), 4, 0, 7); ctx.fill();
-      this.readout.textContent = `${fmt(q.top - gap)} mm hoch, Schattenkante ${fmt(q.D)} mm vom Licht`;
-    } else this.readout.textContent = `${fmt(Math.min(...pts.map((v) => v.top)) - gap)} bis ${fmt(top)} mm auf ${fmt(length, 0)} mm Umfang`;
+      this.readout.textContent = t('{t} mm hoch, Schattenkante {d} mm vom Licht', { t: fmt(q.top - gap), d: fmt(q.D) });
+    } else this.readout.textContent = t('{a} bis {b} mm auf {l} mm Umfang', { a: fmt(Math.min(...pts.map((v) => v.top)) - gap), b: fmt(top), l: fmt(length, 0) });
   }
 }
-
-export const fmt = (v, d = 1) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
