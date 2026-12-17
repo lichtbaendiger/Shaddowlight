@@ -291,7 +291,7 @@ export function toSTL({ positions, indices }, zShift = 0) {
   const n = indices.length / 3;
   const buf = new ArrayBuffer(84 + n * 50);
   const dv = new DataView(buf);
-  const head = 'Schattenlicht STL, Einheit mm';
+  const head = 'Lichtbaendiger Shaddowlight, unit: mm';
   for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
   dv.setUint32(80, n, true);
   let o = 84;

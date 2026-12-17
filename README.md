@@ -1,14 +1,18 @@
 # Schattenlicht
 
+[English](README.en.md)
+
 Web-App, die Leuchtkästen für den 3D-Druck erzeugt: Der Rand des Kastens ist an jeder Stelle genau so hoch, dass sein Schatten eine frei gewählte Form an die Wand wirft. Alles läuft im Browser, es werden keine Dateien hochgeladen.
 
-## Veröffentlichen mit GitHub Pages
+**[App öffnen](https://lichtbaendiger.github.io/Shaddowlight/)**
 
-Settings → Pages → Source „Deploy from a branch“ → Branch `main`, Ordner `/ (root)`. Ein Build-Schritt ist nicht nötig.
+![Leuchtkasten in Form einer Lotusblüte wirft den Schatten eines meditierenden Buddhas](img/vorschau-lotus.jpg)
 
-Die Linkvorschau (Facebook, WhatsApp) steht als `og:`-Angaben in `index.html`, das Bild liegt in `img/vorschau-lotus.jpg`. Zieht die Seite auf eine andere Adresse um, müssen die vollständigen URLs dort angepasst werden.
+## Hinweis beim Veröffentlichen
 
-Lokal starten: `npm start` (braucht Python 3), dann <http://localhost:8000> öffnen. Direktes Öffnen der `index.html` per Doppelklick funktioniert nicht, weil Browser dabei JavaScript-Module sperren.
+Wer mit dieser App erzeugte Dateien veröffentlicht, muss dabei folgenden Hinweis angeben:
+
+> Generiert mit dem Lichtbändiger Shaddowlight
 
 ## Bedienung
 
@@ -49,8 +53,16 @@ Im Programm wird dazu der hohe Rand mit dem Kegel aus Lichtpunkt und Schattenfor
 | `js/geometry.js` | Randhöhe, Druckkörper, Einpassen, STL |
 | `js/viewer3d.js` | 3D-Simulation mit berechnetem Schatten |
 | `js/view2d.js`, `js/profileview.js` | Anordnung und Höhenverlauf |
+| `js/presets.js` | Beispielformen |
+| `js/i18n.js` | Deutsche und englische Texte |
 | `js/main.js` | Bedienfeld und Ablauf |
-| `tests/` | `npm test`: Strahlprüfung des Netzes, Wasserdichtheit |
+| `tests/` | `npm test`: Strahlprüfung des Netzes, Wasserdichtheit, Übersetzungen |
+
+## Entwicklung
+
+Lokal starten: `npm start` (braucht Python 3), dann <http://localhost:8000> öffnen. Direktes Öffnen der `index.html` per Doppelklick funktioniert nicht, weil Browser dabei JavaScript-Module sperren. Einen Build-Schritt gibt es nicht.
+
+Die Linkvorschau (Facebook, WhatsApp) steht als `og:`-Angaben in `index.html`, das Bild liegt in `img/vorschau-lotus.jpg`. Zieht die Seite auf eine andere Adresse um, müssen die vollständigen URLs dort angepasst werden.
 
 ## Verwendete Bibliotheken
 

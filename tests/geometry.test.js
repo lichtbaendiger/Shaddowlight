@@ -105,6 +105,8 @@ test('Licht außermittig, mit Wandabstand, Halter und Kabelkanal', () => {
   assert.equal(m.pieces, 1);
   assertWatertight(m.print);
   const stl = new DataView(toSTL(m.print, p.gap));
+  const head = String.fromCharCode(...new Uint8Array(stl.buffer, 0, 80));
+  assert.ok(head.startsWith('Lichtbaendiger'));
   let minZ = Infinity;
   for (let i = 0; i < stl.getUint32(80, true); i++) for (let k = 0; k < 3; k++) minZ = Math.min(minZ, stl.getFloat32(84 + i * 50 + 12 + k * 12 + 8, true));
   assert.ok(Math.abs(minZ) < 1e-4);
