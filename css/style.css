@@ -35,14 +35,14 @@ button { cursor: pointer; }
 .views { position: relative; min-height: 0; overflow: hidden; }
 .view { position: absolute; inset: 0; }
 .view canvas, .view svg { display: block; width: 100%; height: 100%; touch-action: none; }
-#v2d { background: #2a334b; }
+#v2d { background: #2a334b; cursor: move; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .tabs, .cams { position: absolute; top: 14px; display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: rgb(26 32 50 / .82); }
 .tabs { left: 14px; }
 .cams { right: 14px; }
 .tabs button, .cams button { border: 0; background: none; padding: 7px 13px; border-radius: 6px; font-weight: 500; color: var(--muted); }
 .tabs button:hover, .cams button:hover { color: var(--text); }
 .tabs button[aria-selected=true] { background: var(--raised); color: var(--text); }
-.hint { position: absolute; left: 16px; bottom: 12px; color: var(--muted); font-size: 14px; pointer-events: none; }
+.hint { position: absolute; left: 10px; bottom: 8px; padding: 3px 8px; border-radius: 5px; background: rgb(26 32 50 / .82); color: var(--muted); font-size: 14px; pointer-events: none; }
 .busy { position: absolute; inset: 0; display: grid; place-items: center; background: var(--room-deep); color: var(--muted); }
 
 .profile { padding: 12px 18px 14px; background: var(--room-deep); border-top: 1px solid var(--line); }
@@ -53,16 +53,15 @@ button { cursor: pointer; }
 .plot canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: crosshair; }
 
 /* Anordnung */
-.pl-grid line { stroke: #394460; stroke-width: calc(var(--u) * .12); }
+.pl-grid path { fill: none; stroke: #394460; stroke-width: calc(var(--u) * .12); }
 .pl-cast path { fill: #161b2a; }
-.pl-shadow path { fill: rgb(92 195 255 / .07); stroke: var(--mark); stroke-width: calc(var(--u) * .28); cursor: move; }
+.pl-shadow path { fill: rgb(92 195 255 / .07); stroke: var(--mark); stroke-width: calc(var(--u) * .28); }
 .pl-box path { fill: rgb(236 238 250 / .16); stroke: var(--text); stroke-width: calc(var(--u) * .4); pointer-events: none; }
 .pl-inner path { fill: none; stroke: rgb(236 238 250 / .45); stroke-width: calc(var(--u) * .16); pointer-events: none; }
 .pl-bad path { fill: none; stroke: var(--bad); stroke-width: calc(var(--u) * .9); stroke-linecap: round; pointer-events: none; }
 .pl-dims path { fill: none; stroke: var(--muted); stroke-width: calc(var(--u) * .16); }
 .pl-dims text { fill: var(--muted); font-size: calc(var(--u) * 2.5); text-anchor: middle; }
-.pl-light g { cursor: grab; }
-.pl-light .hit { fill: transparent; }
+.pl-light { cursor: grab; }
 .pl-light .ring { fill: none; stroke: var(--lamp); stroke-width: calc(var(--u) * .3); }
 .pl-light .led { fill: var(--lamp); }
 .pl-mark { pointer-events: none; }
@@ -148,5 +147,7 @@ input[type=color] { width: 100%; height: 34px; padding: 3px; border: 1px solid v
   .num input { font-size: 16px; }
   .export { padding: 14px 16px; }
   .primary { position: fixed; z-index: 3; left: 16px; right: 16px; width: auto; bottom: calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 0 0 16px var(--room); }
+  .hint { font-size: 13px; }
+  #zooms button { min-width: 38px; }
 }
 @media (max-width: 400px) { .cams [data-cam=nah] { display: none; } }

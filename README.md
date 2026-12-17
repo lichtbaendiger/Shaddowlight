@@ -12,7 +12,7 @@ Lokal starten: `npm start` (braucht Python 3), dann <http://localhost:8000> öff
 
 1. **Leuchtkasten**: Beispielform wählen oder SVG, PNG, JPG importieren. Es wird nur die Außenform übernommen, Löcher werden gefüllt. Bei importierten Dateien lassen sich Schwellwert und Glättung nachstellen.
 2. **Schatten an der Wand**: ebenso. „Schatten passend einsetzen“ sucht die kleinste Größe und Lage, bei der der Schatten den Kasten überall weit genug überragt.
-3. **Lichtquelle**: Position, Höhe über der Wand und Durchmesser einstellen. In der Ansicht „Anordnung“ lassen sich Licht und Schatten auch ziehen.
+3. **Lichtquelle**: Position, Höhe über der Wand und Durchmesser einstellen. In der Ansicht „Anordnung“ verschiebt Ziehen auf der Lichtquelle das Licht und Ziehen an jeder anderen Stelle den Schatten. Gezoomt wird mit zwei Fingern, dem Mausrad oder den Tasten; je weiter hineingezoomt, desto feiner die Schritte (bis 0,1 mm). „Alles“ zeigt wieder die ganze Anordnung.
 4. **STL herunterladen**: Einheit mm, die Rückseite liegt auf dem Druckbett.
 
 ### Randart

@@ -29,6 +29,7 @@ const p = { ...DEFAULTS };
 const shape = { box: null, shadow: null };
 let current = null;
 let viewer, plan, chart;
+const HINT = matchMedia('(pointer: coarse)').matches ? 'Ziehen verschiebt, zwei Finger zoomen' : 'Ziehen verschiebt, Mausrad zoomt';
 
 /* ---------- Bedienfeld ---------- */
 
@@ -225,6 +226,7 @@ async function usePreset(kind, id, fit = true) {
   if (kind === 'box') { p.boxW = preset.width; placeLight(); }
   if (kind === 'shadow' && id === 'figur' && shape.box?.preset === 'kreuz') {
     for (const k of ['boxW', 'shW', 'shX', 'shY', 'lx', 'ly']) p[k] = DEFAULTS[k];
+    plan.auto = true;
   } else fitShadow();
   syncFields(); schedule();
 }
@@ -283,6 +285,7 @@ function fitShadow() {
   const base = p.gap + p.floor + p.minRim;
   const ratio = Math.max(1.5, (p.lh / Math.max(5, p.lh - base)) * 1.15);
   const f = autoFit(box, shape.shadow.loops, p.lx, p.ly, ratio);
+  if (plan) plan.auto = true; // neue Größe: wieder alles zeigen
   if (!f) { message(['Für diese Schattenform gibt es keine passende Lage. Verschiebe die Lichtquelle in den Kasten.']); return false; }
   p.shW = Math.ceil(f.width); p.shX = Math.round(f.x * 2) / 2; p.shY = Math.round(f.y * 2) / 2;
   return true;
@@ -388,7 +391,7 @@ function restore() {
 
 function showTab(three) {
   $('#v3d').hidden = !three; $('#cams').hidden = !three || !viewer;
-  $('#v2d').hidden = three; $('#hint2d').hidden = three;
+  $('#v2d').hidden = three; $('#hint2d').hidden = three; $('#zooms').hidden = three;
   $('#t3d').setAttribute('aria-selected', three); $('#t2d').setAttribute('aria-selected', !three);
   if (three) viewer?.resize();
 }
@@ -398,7 +401,15 @@ async function start() {
   plan = new Plan($('#v2d'), (kind, x, y) => {
     if (kind === 'licht') { p.lx = x; p.ly = y; }
     if (kind === 'schatten') { p.shX = x; p.shY = y; }
-    syncFields(); schedule();
+    $('#hint2d').textContent = kind
+      ? `${kind === 'licht' ? 'Licht' : 'Schatten'}: X ${fmt(x)} mm, Y ${fmt(y)} mm`
+      : HINT;
+    if (kind) { syncFields(); schedule(); }
+  });
+  $('#hint2d').textContent = HINT;
+  $('#zooms').addEventListener('click', (e) => {
+    const z = e.target.dataset.zoom;
+    if (z === 'fit') plan.fit(); else if (z) plan.zoom(z === 'in' ? 1.5 : 1 / 1.5);
   });
   chart = new ProfileView($('#profile'), $('#readout'), (q) => { viewer?.mark(q); plan.mark(q); });
   $('#t3d').addEventListener('click', () => showTab(true));
@@ -408,6 +419,7 @@ async function start() {
   $('#reset').addEventListener('click', async () => {
     if (!confirm('Alle Einstellungen und importierten Formen verwerfen?')) return;
     Object.assign(p, DEFAULTS);
+    plan.auto = true;
     await defaults(); syncFields(); schedule();
   });
 
